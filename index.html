@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--paper:#f2f4f9;--card:#fff;--ink:#151c3b;--soft:#505875;--line:#d5daea;--blue:#3b3fc4;--credit:#b0561a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 48px;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(2.8rem,8vw,5.5rem);font-weight:800;letter-spacing:-.03em}
+#role{font-size:1.25rem;margin:12px 0 0}
+#intro{max-width:60ch;color:var(--soft)}
+#links{display:flex;gap:20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-top:40px;padding-bottom:64px}
+nav{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:10px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+article{margin-bottom:80px;scroll-margin-top:24px}
+h2{font-size:2rem;font-weight:700}
+.summary{max-width:65ch;margin:10px 0 4px}
+.stack{color:var(--soft);margin:0 0 20px;font-size:.95rem}
+.window{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.source{margin:0;padding:10px 20px;background:var(--ink);color:#fff;font-size:.9rem}
+.panel{padding:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 0}
+button{font:inherit;font-size:.95rem;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+figure{margin:0}
+figcaption{font-weight:700;margin-bottom:8px}
+svg{width:100%;height:auto;display:block}
+.bar{fill:var(--blue)}.bar.credit{fill:var(--credit)}.bar:hover{opacity:.8}
+.axis{stroke:var(--soft);stroke-width:1}
+.val,.cat{text-anchor:middle;font-size:14px;fill:var(--ink)}.cat{fill:var(--soft)}
+pre{background:var(--paper);border-radius:8px;padding:14px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ask{font-weight:700;margin-top:0}
+h4{font-size:1rem;margin-top:12px}
+img,video{display:block;max-width:100%;height:auto;margin:12px auto}
+.window>img,.window>video{padding:0 20px}
+@media(max-width:780px){.layout{grid-template-columns:1fr;gap:24px}nav{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 18px}.split{grid-template-columns:1fr}.val,.cat{font-size:20px}header{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="name"></h1>
+  <p id="role"></p>
+  <p id="intro"></p>
+  <p id="links"></p>
+</div></header>
+<div class="wrap layout">
+  <nav id="index" aria-label="Projects"></nav>
+  <main id="projects"></main>
+</div>
+<script>// Edit this file to change the text on your site. Nothing else needs to change.
+const PROFILE = {
+  name: "Poonam Jagwani",
+  role: "Technical Lead at TELUS",
+  location: "Toronto, Canada",
+  intro: "I build full-stack products and hands-on AI applications: retrieval over documents, tool-calling agents and MCP servers.",
+  github: "https://github.com/poonamjagwani",
+  linkedin: "https://www.linkedin.com/in/poonam-j-aa935519/"
+};
+
+// To add a recording or screenshot to a project, put the file in /media and set
+//   media: "media/your-file.mp4"   (.mp4, .webm, .png, .jpg or .gif)
+const PROJECTS = [
+  {
+    id: "billing", title: "Telecom billing assistant",
+    repo: "capstone-telecom-billing-assistant",
+    summary: "Answers questions about phone bills, charts spending and investigates disputed charges. All customers and amounts are synthetic.",
+    stack: ["FastAPI", "Streamlit", "FAISS", "Ollama", "Plotly"],
+    demo: "billing",
+    source: "Produced by running this project's chart and dispute-research code on its sample data, 14 December 2026."
+  },
+  {
+    id: "mcp", title: "Automated testing with MCP",
+    repo: "automation-testing-mcp",
+    summary: "An MCP server that reads a GitHub repository, paired with agent rules that write a feature report, test scenarios and Jest tests. Winner of a 2025 hackathon.",
+    stack: ["Node.js", "MCP", "Jest", "Supertest"],
+    demo: "mcp",
+    source: "The server's real reply to a tools/list request, captured 14 December 2026."
+  },
+  {
+    id: "agent", title: "Ask-the-web agent",
+    repo: "ask-the-web-agent",
+    summary: "A search agent built up in steps, from a hand-written tool-calling loop to LangChain ReAct, MCP tool servers and a chat interface.",
+    stack: ["LangChain", "Ollama", "MCP", "Chainlit"],
+    demo: "agent",
+    source: "Output saved in the project notebook: the model asking to call a tool."
+  },
+  {
+    id: "pdf", title: "PDF to JSON",
+    repo: "PDFtoJSON-OpenAI",
+    summary: "Turns a health report PDF into structured fields using OpenAI function calling.",
+    stack: ["Python", "OpenAI", "pdfminer"],
+    demo: "pdf",
+    source: "Output saved in the project notebook, from a sample record. Some fields are omitted here."
+  },
+  {
+    id: "support", title: "Store support chatbot",
+    repo: "ecommerce-customer-support-chatbot",
+    summary: "Answers customer questions for an imaginary outdoor store, using only what its policy documents say.",
+    stack: ["LangChain", "FAISS", "gte-small", "Gemma 3"],
+    demo: "steps",
+    steps: ["Load the store's policy PDFs", "Split them into overlapping chunks", "Index the chunks in FAISS", "Retrieve the passages closest to the question", "Gemma 3 answers from those passages only"],
+    media: "",
+    source: "Runs on a local model, so there is no hosted demo yet."
+  },
+  {
+    id: "playground", title: "LLM playground",
+    repo: "building-llm-playground",
+    summary: "A notebook that looks inside language models: tokenization, GPT-2 and Qwen3, and how decoding settings change what they write.",
+    stack: ["Transformers", "Hugging Face", "Jupyter"],
+    demo: "steps",
+    steps: ["Split text into tokens", "Load GPT-2 and inspect its layers", "Compare greedy, beam search and sampling", "Compare a completion model with an instruction-tuned one"],
+    media: "",
+    source: "Runs in a notebook, so there is no hosted demo yet."
+  }
+];
+
+// Captured from the projects themselves. Replace only with new real output.
+const OUTPUT = {
+  charts: {
+    trend:     { label: "Monthly trend", title: "Monthly total due (CAD)", x: ["Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026"], y: [97.5,97.5,103,97.5,252,-45] },
+    breakdown: { label: "March breakdown", title: "Line items, March 2026 (CAD)", x: ["Base plan","Taxes and fees","Credit"], y: [85,12.5,-142.5] },
+    compare:   { label: "Last three months", title: "Total due, last three months (CAD)", x: ["Jan 2026","Feb 2026","Mar 2026"], y: [97.5,252,-45] }
+  },
+  dispute: {
+    question: "Why was my February bill so high, and was the roaming charge refunded?",
+    evidence: ["February 2026 total due: 252.0 CAD", "International roaming: 142.5 CAD", "March 2026 total due: -45.0 CAD", "Credit noted in March: -142.5 CAD"],
+    policy: "Refund and Dispute Policy (refund_policy.pdf): rules for refunds, credits, billing disputes, investigations and chargebacks.",
+    next: ["Confirm the disputed roaming dates and destination from the February statement.", "Check the March credit against the final dispute outcome.", "Keep both statements and the dispute reference."]
+  },
+  tools: [
+    { name: "get_repo_info", description: "Get repository information", args: ["repo_name"] },
+    { name: "get_branch_count", description: "Get number of branches in a repository", args: ["repo_name"] },
+    { name: "get_file_content", description: "Get content of a specific file", args: ["repo_name", "path"] }
+  ],
+  agent: 'TOOL_CALL: {"name": "get_current_weather", "args": {"city": "San Diego"}}',
+  pdfText: "PATIENT CHART\nHONOUR, EDWARD\n123 S MAIN STREET CHICAGO IL  60611\nO: (312) 555-1212(preferred)\nDOB: 8/15/1966  AGE: 58 yrs.  Acct#: 148",
+  pdfJson: { name: "HONOUR, EDWARD", patient_id: "148", birth_date: "1966-08-15", age: 58, gender: "M", address: "123 S MAIN STREET, CHICAGO IL 60611", provider: "SMITH, JOHN, MD", print_date: "2025-05-13" }
+};
+</script>
+<script>const $ = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "onclick" ? (el.onclick = v) : el.setAttribute(k, v);
+  el.append(...kids.filter(Boolean));
+  return el;
+};
+const list = (items, tag = "ul") => $(tag, {}, ...items.map(i => $("li", {}, i)));
+
+function barChart({ title, x, y }) {
+  const W = 640, H = 300, top = 28, bottom = 36, left = 8;
+  const max = Math.max(0, ...y), min = Math.min(0, ...y);
+  const pad = 22; // room for the value label under a negative bar
+  const scale = v => top + (max - v) / (max - min) * (H - top - bottom - (min < 0 ? pad : 0));
+  const step = (W - left * 2) / x.length, bw = Math.min(56, step * 0.6);
+  const ns = "http://www.w3.org/2000/svg";
+  const s = (tag, a, text) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; return e; };
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title + ": " + x.map((n, i) => `${n} ${y[i]}`).join(", ") });
+  y.forEach((v, i) => {
+    const cx = left + step * i + step / 2, z = scale(0), end = scale(v), h = Math.abs(end - z), r = Math.min(4, h);
+    const d = v >= 0
+      ? `M${cx-bw/2},${z}V${end+r}q0,-${r} ${r},-${r}h${bw-2*r}q${r},0 ${r},${r}V${z}Z`
+      : `M${cx-bw/2},${z}V${end-r}q0,${r} ${r},${r}h${bw-2*r}q${r},0 ${r},-${r}V${z}Z`;
+    const bar = s("path", { d, class: v < 0 ? "bar credit" : "bar" });
+    bar.append(s("title", {}, `${x[i]}: ${v} CAD`));
+    svg.append(bar, s("text", { x: cx, y: v >= 0 ? end - 8 : end + 16, class: "val" }, String(v)),
+      s("text", { x: cx, y: H - 8, class: "cat" }, x[i]));
+  });
+  svg.append(s("line", { x1: left, x2: W - left, y1: scale(0), y2: scale(0), class: "axis" }));
+  return $("figure", {}, $("figcaption", {}, title), svg);
+}
+
+function tabs(options) {
+  const panel = $("div", { class: "panel", "aria-live": "polite" });
+  const bar = $("div", { class: "tabs" });
+  options.forEach(([label, render], i) => {
+    const b = $("button", { type: "button", "aria-pressed": "false", onclick: () => {
+      bar.querySelectorAll("button").forEach(n => n.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      panel.replaceChildren(render());
+    } }, label);
+    bar.append(b);
+    if (i === 0) queueMicrotask(() => b.click());
+  });
+  return $("div", {}, bar, panel);
+}
+
+const demos = {
+  billing() {
+    const d = OUTPUT.dispute;
+    return tabs([
+      ...Object.values(OUTPUT.charts).map(c => [c.label, () => barChart(c)]),
+      ["Dispute report", () => $("div", { class: "report" },
+        $("p", { class: "ask" }, d.question),
+        $("h4", {}, "Evidence from the bills"), list(d.evidence),
+        $("h4", {}, "Relevant policy"), $("p", {}, d.policy),
+        $("h4", {}, "Suggested next steps"), list(d.next, "ol"))]
+    ]);
+  },
+  mcp() {
+    return tabs(OUTPUT.tools.map(t => [t.name, () => $("div", {},
+      $("p", {}, t.description),
+      $("pre", {}, JSON.stringify({ name: t.name, inputs: t.args }, null, 2)))]));
+  },
+  agent() {
+    return $("div", { class: "panel" }, $("pre", {}, OUTPUT.agent),
+      $("h4", {}, "What happens next"),
+      list(["The program reads the tool name and arguments from this reply", "It runs the matching function", "The result goes back to the model, which writes the answer"], "ol"));
+  },
+  pdf() {
+    return $("div", { class: "panel split" },
+      $("div", {}, $("h4", {}, "Text read from the PDF"), $("pre", {}, OUTPUT.pdfText)),
+      $("div", {}, $("h4", {}, "Extracted JSON"), $("pre", {}, JSON.stringify(OUTPUT.pdfJson, null, 2))));
+  },
+  steps(p) { return $("div", { class: "panel" }, $("h4", {}, "How it works"), list(p.steps, "ol")); }
+};
+
+function media(p) {
+  if (!p.media) return null;
+  return /\.(mp4|webm)$/i.test(p.media)
+    ? $("video", { src: p.media, controls: "", playsinline: "" })
+    : $("img", { src: p.media, alt: p.title + " running" });
+}
+
+document.title = PROFILE.name + " — portfolio";
+document.getElementById("name").textContent = PROFILE.name;
+document.getElementById("role").textContent = `${PROFILE.role}, ${PROFILE.location}`;
+document.getElementById("intro").textContent = PROFILE.intro;
+document.getElementById("links").append(
+  $("a", { href: PROFILE.github }, "GitHub"), $("a", { href: PROFILE.linkedin }, "LinkedIn"));
+
+for (const p of PROJECTS) {
+  document.getElementById("index").append($("a", { href: "#" + p.id }, p.title));
+  document.getElementById("projects").append($("article", { id: p.id },
+    $("h2", {}, p.title),
+    $("p", { class: "summary" }, p.summary),
+    $("p", { class: "stack" }, p.stack.join(", ")),
+    $("div", { class: "window" },
+      $("p", { class: "source" }, p.source),
+      media(p), demos[p.demo](p)),
+    $("a", { class: "code", href: `${PROFILE.github}/${p.repo}` }, "View the code")));
+}
+</script>
+</body>
+</html>
