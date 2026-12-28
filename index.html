@@ -204,6 +204,15 @@
 </div></section>
 
 <footer>© <span id="y"></span> Poonam Jagwani</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  var b=document.getElementById('toTop');
+  function t(){b.classList.toggle('show',window.scrollY>400)}
+  window.addEventListener('scroll',t,{passive:true});t();
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
 </body>
 </html>

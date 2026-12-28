@@ -60,3 +60,9 @@ nav ul a{color:var(--muted);font-size:.92rem}nav ul a:hover{color:var(--text);te
 .contact p{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.88rem}
 @media(max-width:800px){.hero .wrap,.about{grid-template-columns:1fr}.hero .wrap.stats{grid-template-columns:repeat(2,1fr)}nav ul{display:none}.photo{order:-1}}
+
+.to-top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b1020;font-size:1.3rem;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{transform:translateY(-2px)}
+.to-top:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.to-top{transition:none}}
